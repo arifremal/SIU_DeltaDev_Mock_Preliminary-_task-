@@ -107,34 +107,6 @@ npm test
 Covers all five public sample cases, the `ticket_id` echo, the confidence range, and
 the safety rule (8 tests, no extra dependencies — uses Node's built-in test runner).
 
----
-
-## Deploy to Vercel (recommended)
-
-Vercel auto-detects Next.js, so there is no config to write.
-
-1. Push this repo to a **public** GitHub repository.
-2. Go to <https://vercel.com/new>, import the repo, and click **Deploy**.
-   (Or from the CLI: `npm i -g vercel && vercel --prod`.)
-3. Your base URL is `https://<project-name>.vercel.app`.
-4. Verify:
-   ```bash
-   curl https://<project-name>.vercel.app/health
-   ```
-
-> **Why Vercel here:** route handlers run as serverless functions with fast cold
-> starts (well within the 10 s `/health` limit), and the service writes nothing to
-> disk — so the read-only serverless filesystem is a non-issue.
-
-### Other platforms (Render / Railway / Fly / EC2)
-
-This is a standard Next.js Node app, so any Node host works:
-- **Build command:** `npm run build`
-- **Start command:** `npm start`
-- **Health check path:** `/health`
-
-On Render's free tier, note the service sleeps after ~15 min idle and the cold start
-can exceed the 10 s `/health` window — hit `/health` once to wake it before submitting.
 
 ---
 
